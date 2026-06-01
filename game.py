@@ -7,17 +7,15 @@ class Hero:
         self.hp = 100
         self.gold = 0
     
+    
     def find_treasure(self):
         treasure = random.randint(10, 50)
-        # МАША ДОБАВИЛА ШТРАФЫ:
-        penalty = random.choice([0, 20, 40])  # шанс потерять золото
-        if penalty > 0:
-            self.hp -= penalty // 2
-            print(f"⚠️ ЛОВУШКА! Потерял {penalty} золота и {penalty//2} HP!")
-            treasure -= penalty
-            if treasure < 0:
-                treasure = 0
-        self.gold += treasure
+        # ПЕТЯ ДОБАВИЛ МАГИЮ:
+        magic_bonus = random.choice([0, 50, 100])  # 50% шанс получить бонус
+        if magic_bonus > 0:
+            treasure += magic_bonus
+            print(f"✨ МАГИЯ! +{magic_bonus} к сокровищу!")
+            self.gold += treasure
         print(f"💰 Нашел {treasure} золота! Всего: {self.gold}")
     
     def show_status(self):
